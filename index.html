@@ -61,10 +61,12 @@ header nav{display:flex;gap:28px}header nav a{text-decoration:none;font-weight:5
 .flood{position:absolute;left:0;right:0;top:0;height:100%;clip-path:circle(0px);pointer-events:none}
 #play{position:absolute;z-index:3;right:var(--g);bottom:244px;width:46px;height:46px;border-radius:50%;background:var(--i);color:var(--ci,#6d0f20);display:grid;place-items:center}
 #play[hidden]{display:none}#play svg{width:18px;height:18px}#play .b{display:none}#play[aria-pressed=true] .a{display:none}#play[aria-pressed=true] .b{display:block}
-.pick{--st:clamp(92px,10.6vw,152px);--sag:clamp(2.6px,.27vw,3.8px);--rt:2.6deg;position:relative;height:232px;touch-action:pan-y;user-select:none}
+@property --st{syntax:'<length>';inherits:true;initial-value:120px}
+.pick{--st:clamp(92px,10.6vw,152px);--sag:clamp(2.6px,.27vw,3.8px);--rt:2.6deg;--d:0;position:relative;height:232px;touch-action:pan-y;user-select:none}
 .pick::before{content:'';position:absolute;left:50%;top:62px;width:max(230vw,1500px);aspect-ratio:1/.62;transform:translateX(-50%);border-radius:50%;background:#00000014}
-.pick button{position:absolute;left:50%;top:14px;width:112px;margin-left:-56px;display:grid;justify-items:center;gap:9px;font-size:14px;line-height:1.15;font-weight:550;transform-origin:50% 48px;transform:translate(calc(var(--o)*var(--st)),calc(var(--o)*var(--o)*var(--sag) + 6px)) rotate(calc(var(--o)*var(--rt)));transition:transform .9s cubic-bezier(.3,1.15,.4,1),opacity .5s}
+.pick button{position:absolute;left:50%;top:14px;width:112px;margin-left:-56px;display:grid;justify-items:center;gap:9px;font-size:14px;line-height:1.15;font-weight:550;--e:calc(var(--o) + (var(--d)));transform-origin:50% 48px;transform:translate(calc(var(--e)*var(--st)),calc(var(--e)*var(--e)*var(--sag) + 6px)) rotate(calc(var(--e)*var(--rt)));transition:transform .9s cubic-bezier(.3,1.15,.4,1),opacity .5s,visibility .5s}
 .pick button.saut{transition:none;opacity:0}
+.pick.drag button{transition:opacity .45s,visibility .45s}
 .pick i{position:relative;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:#00000024;transform:scale(.8);transition:transform .6s cubic-bezier(.3,1.4,.4,1),background-color .4s}
 .pick img{width:76px;height:62px;object-fit:contain}
 .pick span{max-width:104px}
@@ -74,8 +76,8 @@ header nav{display:flex;gap:28px}header nav a{text-decoration:none;font-weight:5
 .auto .pick [aria-pressed=true] svg{opacity:1;animation:tour 7.5s linear both}
 .hold .pick svg{animation-play-state:paused!important}@keyframes tour{to{stroke-dashoffset:0}}
 .pick :focus-visible{outline:none}.pick :focus-visible i{outline:3px solid currentColor;outline-offset:4px}
-@media(max-width:760px){.pick{--st:min(27vw,118px);--sag:9px;--rt:5deg;height:196px}.pick [data-a="4"]{visibility:hidden}.pick i{width:82px;height:82px}.pick img{width:66px;height:54px}.pick button{transform-origin:50% 41px}#play{bottom:208px}.pick span{max-width:86px}}
-@media(max-width:560px){.pick [data-a="3"]{visibility:hidden}}
+@media(max-width:760px){.pick{--st:min(27vw,118px);--sag:9px;--rt:5deg;height:196px}.pick [data-a="4"]{opacity:0;visibility:hidden}.pick i{width:82px;height:82px}.pick img{width:66px;height:54px}.pick button{transform-origin:50% 41px}#play{bottom:208px}.pick span{max-width:86px}}
+@media(max-width:560px){.pick [data-a="3"]{opacity:0;visibility:hidden}}
 @media(max-width:760px){header nav{display:none}.top{grid-template-columns:minmax(0,1fr);padding-top:14px;gap:0}.stage{height:min(100vw,430px);margin-top:10px;order:1}.top>div:first-child{display:contents}.now{order:2;margin-top:18px}.bot{left:74%}.fruit{width:62%}#hero .ghost{width:130vw;top:12%}}
 </style>
 <section id="hero" aria-label="Accueil">
@@ -444,10 +446,43 @@ function mark(id){
   });
 }
 const voisin=d=>{const n=H.length,i=H.findIndex(s=>s.id==cur);hero(H[(i+d+n)%n].id,1);draw()};
-{const q=$('pick');let x0=null;
+// On fait defiler l'arc au doigt : les pastilles suivent la main, puis se calent sur le cran le plus proche
+{const q=$('pick');let pid=null,x0=0,y0=0,dep=0,vc=0,axe=0,bouge=0,PAS=118;
+const idx=v=>{const n=H.length;return((v%n)+n)%n};
+const mesure=()=>{const v=parseFloat(getComputedStyle(q).getPropertyValue('--st'));
+  if(v>24){PAS=v;return}                     // secours si @property n'est pas gere
+  const a=q.querySelector('[data-a="0"]'),b=q.querySelector('[data-a="1"]');
+  if(a&&b){const d=Math.abs(b.getBoundingClientRect().left-a.getBoundingClientRect().left);if(d>24)PAS=d}};
 q.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();voisin(d);q.querySelector(`[data-h=${cur}]`).focus({preventScroll:true})}});
-q.addEventListener('pointerdown',e=>{x0=e.clientX});
-q.addEventListener('pointerup',e=>{const d=x0===null?0:e.clientX-x0;x0=null;if(Math.abs(d)>36)voisin(d<0?1:-1)});}
+q.addEventListener('pointerdown',e=>{
+  if(pid!==null||(e.pointerType=='mouse'&&e.button))return;
+  pid=e.pointerId;x0=e.clientX;y0=e.clientY;axe=0;bouge=0;dep=H.findIndex(s=>s.id==cur);vc=dep;mesure();
+});
+q.addEventListener('pointermove',e=>{
+  if(e.pointerId!==pid)return;
+  const dx=e.clientX-x0,dy=e.clientY-y0;
+  if(!axe){                                  // on attend de savoir si le doigt part de cote ou vers le bas
+    if(Math.abs(dx)<7&&Math.abs(dy)<7)return;
+    axe=Math.abs(dx)>Math.abs(dy)?1:-1;
+    if(axe<0)return;                         // vers le bas : on laisse la page defiler
+    q.classList.add('drag');hold=true;HERO.classList.add('hold');
+    try{q.setPointerCapture(pid)}catch(_){}
+  }
+  if(axe<0)return;
+  bouge=Math.abs(dx);
+  const pos=dep-dx/PAS,v=Math.round(pos);
+  if(v!==vc){vc=v;mark(H[idx(v)].id)}        // la saveur qui arrive au sommet s'allume en direct
+  q.style.setProperty('--d',(vc-pos).toFixed(4));
+});
+const fin=e=>{
+  if(e.pointerId!==pid)return;
+  const a=axe;pid=null;axe=0;
+  q.classList.remove('drag');q.style.setProperty('--d',0);
+  hold=false;HERO.classList.remove('hold');
+  if(a>0){const s=H[idx(vc)];if(s.id!=cur){hero(s.id,1);draw()}else mark(cur)}
+};
+q.addEventListener('pointerup',fin);q.addEventListener('pointercancel',fin);
+q.addEventListener('click',e=>{if(bouge>9){e.stopPropagation();e.preventDefault();bouge=0}},true);}
 const load=u=>new Promise(o=>{const i=new Image();i.onload=i.onerror=o;i.src=u});
 const ready=s=>Promise.race([Promise.all([`img/${s.id}.webp`,`img/litre-${s.id}.webp`,...FR[s.id].map(f=>`img/f/${f}.webp`)].map(load)),new Promise(o=>setTimeout(o,1500))]);
 let tour=0;
