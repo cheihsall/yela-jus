@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/commande",
+      "destination": "/index.html"
+    }
+  ]
+}

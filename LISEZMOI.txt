@@ -9,11 +9,11 @@ Contenu
 
 Mettre en ligne
   Aucune installation, aucune base de donnees : c'est un site statique.
-  Deposez TOUT le contenu de ce dossier a la racine de l'hebergement
-  (souvent public_html), y compris le fichier .htaccess. index.html doit
-  etre a la racine, avec img/ a cote.
-  Sur un hebergement Apache avec mod_rewrite, la page de commande est
-  accessible directement a l'adresse /commande, sans extension .html.
+  Sur Vercel, importez le depot GitHub. Aucun build n'est necessaire.
+  vercel.json configure /commande pour servir index.html sans changer
+  l'adresse affichee.
+  Sur un hebergement Apache, deposez aussi .htaccess a la racine
+  (souvent public_html) avec index.html et img/.
 
 Modifier (dans index.html)
   Prix, noms, textes, couleurs : cherchez "const S=["
