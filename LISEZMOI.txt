@@ -1,7 +1,8 @@
 YELA JUS - SITE INTERNET
 
 Contenu
-  index.html            tout le site : textes, styles et code
+  index.html            la page : textes et styles
+  app.js                le code et le catalogue (prix, noms, saveurs)
   img/                  images (bouteilles, fruits, packs)
   instrument-sans.woff2 police (licence libre jointe)
   favicon.png           icone de l'onglet
@@ -13,10 +14,18 @@ Mettre en ligne
   vercel.json configure /commande pour servir index.html sans changer
   l'adresse affichee.
   Sur un hebergement Apache, deposez aussi .htaccess a la racine
-  (souvent public_html) avec index.html et img/.
+  (souvent public_html) avec index.html, app.js et img/.
 
-Modifier (dans index.html)
+Modifier (dans app.js, sauf indication)
   Prix, noms, textes, couleurs : cherchez "const S=["
   Packs (500 F le jus)         : cherchez "const P=["
-  Numero WhatsApp              : cherchez "221777839359" et "77 783 93 59"
+  Numero WhatsApp              : dans app.js ET index.html, cherchez
+                                 "221777839359" et "77 783 93 59".
+                                 Dans index.html il est aussi ecrit
+                                 "77&nbsp;783&nbsp;93&nbsp;59"
   Dates de fete                : cherchez "const FETES="
+
+Securite
+  Les en-tetes sont dans vercel.json (et .htaccess pour Apache). Ajouter un
+  service externe (statistiques, carte, video, police) demande d'autoriser son
+  adresse dans Content-Security-Policy, sinon le navigateur le bloque.
