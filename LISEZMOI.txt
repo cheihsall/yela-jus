@@ -18,5 +18,5 @@ Mettre en ligne
 Modifier (dans index.html)
   Prix, noms, textes, couleurs : cherchez "const S=["
   Packs (500 F le jus)         : cherchez "const P=["
-  Numero WhatsApp              : cherchez "221766303255" et "76 630 32 55"
+  Numero WhatsApp              : cherchez "221777839359" et "76 630 32 55"
   Dates de fete                : cherchez "const FETES="
