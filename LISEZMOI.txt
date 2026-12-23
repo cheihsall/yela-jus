@@ -1,0 +1,22 @@
+YELA JUS - SITE INTERNET
+
+Contenu
+  index.html            tout le site : textes, styles et code
+  img/                  images (bouteilles, fruits, packs)
+  instrument-sans.woff2 police (licence libre jointe)
+  favicon.png           icone de l'onglet
+  partage.jpg           image pour l'apercu des liens
+
+Mettre en ligne
+  Aucune installation, aucune base de donnees : c'est un site statique.
+  Deposez TOUT le contenu de ce dossier a la racine de l'hebergement
+  (souvent public_html), y compris le fichier .htaccess. index.html doit
+  etre a la racine, avec img/ a cote.
+  Sur un hebergement Apache avec mod_rewrite, la page de commande est
+  accessible directement a l'adresse /commande, sans extension .html.
+
+Modifier (dans index.html)
+  Prix, noms, textes, couleurs : cherchez "const S=["
+  Packs (500 F le jus)         : cherchez "const P=["
+  Numero WhatsApp              : cherchez "221766303255" et "76 630 32 55"
+  Dates de fete                : cherchez "const FETES="

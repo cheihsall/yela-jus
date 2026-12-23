@@ -1,0 +1,4 @@
+Options -MultiViews
+RewriteEngine On
+RewriteRule ^commande/$ /commande [R=301,L]
+RewriteRule ^commande$ index.html [L]
