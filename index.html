@@ -214,25 +214,119 @@ header nav{display:flex;gap:28px}header nav a{text-decoration:none;font-weight:5
 </div></section>
 
 <style>
-#fruits{background:#e6cc98;overflow:hidden}
-#fruits .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4vw;align-items:center;padding:clamp(56px,7vw,100px) var(--g)}
-#fruits img{width:125%;height:auto;max-width:none;margin-left:-32%;filter:drop-shadow(0 22px 18px #0003)}
-#fruits dl{margin-top:30px}
-#fruits dl div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 18px;padding:15px 0;border-top:1.5px solid #2b150a40}
-#fruits dt{font-stretch:75%;font-weight:700;font-size:26px;line-height:1.1}
-@media(max-width:760px){#fruits .in{grid-template-columns:minmax(0,1fr)}#fruits img{width:96%;margin-left:-16%}#fruits dl div{grid-template-columns:minmax(0,1fr)}}
+#fruits{background:#e6cc98}
+#fruits .intro{padding:clamp(56px,7vw,100px) var(--g) clamp(36px,4vw,56px)}
+#fruits .intro h2{max-width:12em}
+#fruits .intro p{max-width:38em;margin-top:18px;font-size:18px}
+#fruits .som{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(28px,3vw,44px)}
+#fruits .som a{display:grid;justify-items:center;gap:10px;font-stretch:75%;font-weight:700;font-size:clamp(17px,1.9vw,26px);line-height:1.1;text-decoration:none}
+#fruits .som img{width:100%;height:clamp(54px,9vw,120px);object-fit:contain;transition:transform .2s ease-out}
+#fruits .som a:hover img{transform:translateY(-4px)}#fruits .som a:hover{text-decoration:underline;text-underline-offset:5px}
+.fr{background:var(--c);color:var(--i);padding:clamp(48px,6vw,88px) var(--g);overflow:hidden}
+.fr .une{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);align-items:center}
+.fr .une>img{width:100%;height:clamp(300px,36vw,500px);object-fit:contain;filter:drop-shadow(0 20px 18px #0003)}
+.fr:nth-of-type(even) .une>img{order:1}.fr:nth-of-type(even) .une{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.fr h3{font-size:clamp(56px,7.4vw,112px);line-height:.92}
+.fr .st{font-stretch:75%;font-weight:700;font-size:clamp(23px,2.2vw,32px);line-height:1.1;margin-top:8px}
+.fr .ld{max-width:36em;margin-top:18px}
+.fr h4{font-stretch:75%;font-weight:700;font-size:23px;line-height:1.15;margin:0 0 10px}
+.fr .go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,3vw,44px);margin-top:28px}
+.fr ul{margin:0;padding:0;list-style:none}.fr li{line-height:1.35;padding:4px 0}
+.jg div{display:grid;grid-template-columns:minmax(0,1fr) 116px;align-items:center;gap:12px;padding:5px 0}
+.jg dd{height:14px;border-radius:7px;background:linear-gradient(currentColor,currentColor) 0/calc(var(--v)*20%) 100% no-repeat,color-mix(in srgb,currentColor 22%,transparent);overflow:hidden}
+.fr .bt{margin-top:24px}.fr .bt a{font-weight:650;text-underline-offset:4px}
+.fr details{margin-top:clamp(28px,3.4vw,48px);border-top:2px solid}
+.fr summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;cursor:pointer;list-style:none;font-stretch:75%;font-weight:700;font-size:clamp(22px,2vw,28px);line-height:1.1}
+.fr summary::-webkit-details-marker{display:none}.fr summary:hover span{text-decoration:underline;text-underline-offset:5px}
+.fr summary svg{width:24px;height:24px;flex:none;transition:transform .2s ease-out}.fr [open] summary svg{transform:rotate(45deg)}
+.fr .pl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px clamp(28px,6vw,96px);padding:16px 0 8px}
+.ci div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.ci dt{font-weight:650}.fr .hi{max-width:38em}.fr .hi p+h4{margin-top:26px}.fr .hi p+p{margin-top:12px}
+#fruits .ori{padding:clamp(56px,7vw,100px) var(--g)}
+#fruits .ori>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,64px);margin-top:clamp(28px,3vw,44px)}
+#fruits .ori h3{font-size:clamp(28px,2.7vw,40px)}#fruits .ori p{margin-top:10px;max-width:27em}
+#fruits .ori .vg{display:flex;gap:14px;height:88px;margin-bottom:18px}#fruits .ori .vg img{height:88px;width:auto;max-width:31%;object-fit:contain}
+@media(max-width:860px){.fr .une,.fr:nth-of-type(even) .une,.fr .pl{grid-template-columns:minmax(0,1fr)}.fr:nth-of-type(even) .une>img{order:0}.fr .une>img{height:min(66vw,380px)}#fruits .ori>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#fruits .som{gap:6px}.fr .go{grid-template-columns:minmax(0,1fr)}.jg div{grid-template-columns:minmax(0,1fr) 140px}.ci div{grid-template-columns:8.2em minmax(0,1fr)}}
 </style>
-<section id="fruits"><div class="in">
-  <img src="img/bouye-lait.webp" alt="Pain de singe ouvert, avec sa pulpe blanche" width="811" height="1000" loading="lazy">
-  <div><h2>Ce qu’il y a dans la bouteille</h2>
-  <dl>
-    <div><dt>Bouye</dt><dd>Le pain de singe, fruit du baobab. Sa pulpe blanche et farineuse donne un jus épais, doux et légèrement acidulé.</dd></div>
-    <div><dt>Bissap</dt><dd>Les calices de l’hibiscus. Rouges, ils donnent un jus vif et profond ; blancs, une boisson dorée plus légère.</dd></div>
-    <div><dt>Ditakh</dt><dd>Un fruit de brousse à coque brune et chair verte, fibreuse et parfumée. Rare hors de la sous-région.</dd></div>
-    <div><dt>Tamarin</dt><dd>Le dakhar : une gousse à la pulpe brune, franchement acide, qui réveille à la première gorgée.</dd></div>
-    <div><dt>Corossol</dt><dd>Une chair blanche et crémeuse sous une peau verte à pointes, entre l’ananas et la fraise.</dd></div>
-  </dl></div>
-</div></section>
+<section id="fruits">
+  <div class="intro"><h2>Ce qu’il y a dans nos bouteilles</h2>
+    <p>Derrière chaque saveur se cache un fruit, une terre et un savoir-faire. Des arbres majestueux de nos savanes aux jardins tropicaux, nous puisons notre inspiration dans la richesse des fruits qui font la fierté de nos terroirs.</p>
+    <p>Cinq fruits, cinq personnalités, une même passion&nbsp;: le goût authentique.</p>
+    <nav class="som" aria-label="Les cinq fruits"><a href="#bouye"><img src="img/f/bouye2.webp" alt="" loading="lazy">Bouye</a><a href="#bissap"><img src="img/f/bissap.webp" alt="" loading="lazy">Bissap</a><a href="#ditakh-fruit"><img src="img/f/ditakh.webp" alt="" loading="lazy">Ditakh</a><a href="#tamarin-fruit"><img src="img/tamarin-s.webp" alt="" loading="lazy">Tamarin</a><a href="#corossol"><img src="img/f/corossol.webp" alt="" loading="lazy">Corossol</a></nav>
+  </div>
+  <article class="fr" id="bouye" style="--c:#f3e3c6;--i:#2b150a">
+    <div class="une"><img src="img/bouye-lait.webp" alt="Pain de singe ouvert, avec sa pulpe blanche" width="811" height="1000" loading="lazy">
+      <div><h3>Bouye</h3><p class="st">Le trésor blanc du baobab</p><p class="ld">Le bouye est le fruit du baobab, l’un des arbres les plus impressionnants et les plus emblématiques du continent africain. Au Sénégal, on l’appelle aussi pain de singe, et il est apprécié depuis des générations.</p>
+        <div class="go">
+          <div><h4>En bouche</h4><ul><li>Une texture douce et onctueuse</li><li>Une acidité légère et caractéristique</li><li>Des notes fruitées et délicates</li><li>Une sensation généreuse et agréable</li></ul></div>
+          <div><h4>Profil gustatif</h4><dl class="jg"><div><dt>Douceur</dt><dd style="--v:3"><span class="vh">3 sur 5</span></dd></div><div><dt>Acidité</dt><dd style="--v:2"><span class="vh">2 sur 5</span></dd></div><div><dt>Intensité aromatique</dt><dd style="--v:3"><span class="vh">3 sur 5</span></dd></div></dl></div>
+        </div>
+        <p class="bt">À retrouver dans&nbsp;: <a href="#saveurs">Bouye au Lait, Bouye Fraise, Bouye Corossol, Bouye Passion</a></p></div>
+    </div>
+    <details><summary><span>Tout savoir sur le bouye</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></summary>
+      <div class="pl"><div><h4>Carte d’identité</h4><dl class="ci"><div><dt>Nom courant</dt><dd>Bouye ou pain de singe</dd></div><div><dt>Nom scientifique</dt><dd><i lang="la">Adansonia digitata</i></dd></div><div><dt>Famille</dt><dd>Malvacées</dd></div><div><dt>Arbre</dt><dd>Le baobab</dd></div><div><dt>Origine</dt><dd>Afrique tropicale</dd></div><div><dt>Partie consommée</dt><dd>La pulpe du fruit</dd></div><div><dt>Pulpe</dt><dd>Blanche, sèche et farineuse</dd></div><div><dt>Utilisation</dt><dd>Jus, boissons, préparations alimentaires</dd></div></dl></div>
+      <div class="hi"><h4>Un fruit né d’un arbre légendaire</h4><p>Reconnaissable à son tronc massif et à sa silhouette majestueuse, le baobab fait partie intégrante des paysages, des traditions et de la vie quotidienne de nombreuses communautés africaines. Au Sénégal, il est profondément ancré dans la culture populaire, et son fruit occupe une place importante dans les habitudes alimentaires locales.</p><h4>À quoi ressemble le bouye&nbsp;?</h4><p>Le fruit se présente sous la forme d’une grosse capsule généralement ovale, suspendue aux branches de l’arbre. Sa coque est dure, épaisse et brunâtre. À l’intérieur, on découvre une pulpe naturellement sèche, poudreuse et blanchâtre, qui enferme de petites graines dures.</p><p>Contrairement à de nombreux fruits tropicaux, sa pulpe n’est pas juteuse à l’état naturel. C’est sa texture farineuse qui, une fois mélangée à de l’eau et préparée, donne une boisson à la texture généreuse.</p><h4>Son goût et ses particularités</h4><p>Sa saveur associe une acidité naturelle à des notes douces et légèrement fruitées, avec une sensation en bouche plus ronde que celle de nombreux jus classiques. La pulpe du fruit est naturellement riche en fibres, en vitamine C et en minéraux.</p><h4>Le saviez-vous&nbsp;?</h4><p>Le baobab peut stocker d’importantes quantités d’eau dans son tronc, ce qui l’aide à résister aux longues périodes de sécheresse. Dans plusieurs régions d’Afrique, on le surnomme «&nbsp;arbre de vie&nbsp;».</p></div></div>
+    </details>
+  </article>
+  <article class="fr" id="bissap" style="--c:#c4233f;--i:#fdf6e6">
+    <div class="une"><img src="img/bissap-rouge.webp" alt="Calices rouges de bissap et leurs feuilles" width="1200" height="860" loading="lazy">
+      <div><h3>Bissap</h3><p class="st">La fleur qui colore nos traditions</p><p class="ld">Le bissap est bien plus qu’une simple boisson. C’est une véritable tradition culinaire d’Afrique de l’Ouest, notamment au Sénégal, où il accompagne les repas, les rencontres familiales et les cérémonies.</p>
+        <div class="go">
+          <div><h4>En bouche</h4><ul><li>Une attaque acidulée et rafraîchissante</li><li>Des notes florales et fruitées</li><li>Une belle intensité aromatique</li><li>Une couleur naturelle très attrayante</li></ul></div>
+          <div><h4>Profil gustatif</h4><dl class="jg"><div><dt>Douceur</dt><dd style="--v:2"><span class="vh">2 sur 5</span></dd></div><div><dt>Acidité</dt><dd style="--v:4"><span class="vh">4 sur 5</span></dd></div><div><dt>Intensité aromatique</dt><dd style="--v:4"><span class="vh">4 sur 5</span></dd></div></dl></div>
+        </div>
+        <p class="bt">À retrouver dans&nbsp;: <a href="#saveurs">Bissap Rouge, Bissap Blanc Ananas, Bissap Fraise</a></p></div>
+    </div>
+    <details><summary><span>Tout savoir sur le bissap</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></summary>
+      <div class="pl"><div><h4>Carte d’identité</h4><dl class="ci"><div><dt>Nom courant</dt><dd>Bissap</dd></div><div><dt>Nom scientifique</dt><dd><i lang="la">Hibiscus sabdariffa</i></dd></div><div><dt>Famille</dt><dd>Malvacées</dd></div><div><dt>Plante</dt><dd>L’oseille de Guinée</dd></div><div><dt>Origine</dt><dd>Afrique tropicale</dd></div><div><dt>Partie consommée</dt><dd>Les calices charnus de la fleur</dd></div><div><dt>Calices</dt><dd>Rouges ou blancs, charnus</dd></div><div><dt>Utilisation</dt><dd>Infusions et boissons</dd></div></dl></div>
+      <div class="hi"><h4>Une fleur devenue une boisson incontournable</h4><p>Le bissap provient d’un hibiscus tropical cultivé pour ses calices charnus, qui se développent autour de la base de la fleur. Après la floraison, ces enveloppes végétales prennent de l’épaisseur et sont récoltées. Au Sénégal, on les prépare souvent en infusion, agrémentée selon les préférences de chacun.</p><h4>Deux couleurs, plusieurs expressions</h4><p>Le bissap rouge produit une infusion à la robe intense, parfois rubis ou grenat. On l’apprécie pour sa couleur profonde et son caractère acidulé.</p><p>Le bissap blanc, aux calices plus clairs, donne une boisson pâle, souvent dorée ou légèrement ambrée. Son goût peut être plus délicat selon la variété et la préparation.</p><h4>Son goût et ses particularités</h4><p>Sa saveur est vive, marquée par une acidité naturelle qui rappelle certaines notes fruitées. Son parfum végétal et floral lui donne une identité particulière. La couleur des variétés rouges vient de pigments naturels, dont les anthocyanes.</p><h4>Le saviez-vous&nbsp;?</h4><p>Le bissap change de nom en voyageant&nbsp;: karkadé dans certaines régions, <span lang="en">roselle</span> en anglais, oseille de Guinée dans plusieurs pays francophones.</p></div></div>
+    </details>
+  </article>
+  <article class="fr" id="ditakh-fruit" style="--c:#b4d04a;--i:#2b150a">
+    <div class="une"><img src="img/ditakh.webp" alt="Ditakhs entiers et un ditakh ouvert sur sa chair verte" width="1200" height="854" loading="lazy">
+      <div><h3>Ditakh</h3><p class="st">Le joyau vert des terroirs africains</p><p class="ld">Le ditakh est un fruit typique de l’Afrique de l’Ouest, particulièrement apprécié au Sénégal. Moins connu dans le monde que la mangue ou l’ananas, il est recherché pour son goût original et sa pulpe d’un vert remarquable.</p>
+        <div class="go">
+          <div><h4>En bouche</h4><ul><li>Une acidité naturelle bien présente</li><li>Des notes fruitées et végétales</li><li>Une texture légèrement fibreuse</li><li>Un parfum distinctif et persistant</li></ul></div>
+          <div><h4>Profil gustatif</h4><dl class="jg"><div><dt>Douceur</dt><dd style="--v:2"><span class="vh">2 sur 5</span></dd></div><div><dt>Acidité</dt><dd style="--v:4"><span class="vh">4 sur 5</span></dd></div><div><dt>Intensité aromatique</dt><dd style="--v:4"><span class="vh">4 sur 5</span></dd></div></dl></div>
+        </div>
+        <p class="bt">À retrouver dans&nbsp;: <a href="#saveurs">Ditakh</a></p></div>
+    </div>
+    <details><summary><span>Tout savoir sur le ditakh</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></summary>
+      <div class="pl"><div><h4>Carte d’identité</h4><dl class="ci"><div><dt>Nom courant</dt><dd>Ditakh</dd></div><div><dt>Nom scientifique</dt><dd><i lang="la">Detarium senegalense</i></dd></div><div><dt>Famille</dt><dd>Fabacées</dd></div><div><dt>Arbre</dt><dd>Le ditakhier</dd></div><div><dt>Origine</dt><dd>Afrique de l’Ouest tropicale</dd></div><div><dt>Partie consommée</dt><dd>La pulpe du fruit</dd></div><div><dt>Pulpe</dt><dd>Verte, fibreuse et tendre</dd></div><div><dt>Utilisation</dt><dd>Jus et boissons</dd></div></dl></div>
+      <div class="hi"><h4>Un fruit précieux de nos forêts et savanes</h4><p>Il pousse sur un arbre tropical qui se développe dans les zones de forêt et de savane de la région. Sa consommation est liée à des traditions anciennes de cueillette et de valorisation des ressources naturelles.</p><h4>Une apparence qui cache une surprise</h4><p>À première vue, le ditakh se distingue par sa coque brune, épaisse et relativement dure. Lorsqu’on l’ouvre, on découvre une chair verte, fibreuse, tendre et parfois légèrement farineuse. Elle adhère à un noyau central et libère un parfum fruité très particulier.</p><h4>Une saveur difficile à confondre</h4><p>Son goût est acidulé et parfumé. On le rapproche parfois de certains fruits tropicaux acidulés, mais il reste difficile à reproduire ou à confondre avec un autre. En boisson, sa pulpe donne une préparation rafraîchissante, au caractère fruité affirmé.</p><h4>Le saviez-vous&nbsp;?</h4><p>Le ditakh est très présent sur les marchés locaux d’Afrique de l’Ouest, où sa pulpe verte le fait reconnaître au premier regard.</p></div></div>
+    </details>
+  </article>
+  <article class="fr" id="tamarin-fruit" style="--c:#4d2410;--i:#fdf6e6">
+    <div class="une"><img src="img/tamarin.webp" alt="Gousses de tamarin, dont une ouverte sur sa pulpe brune" width="625" height="414" loading="lazy">
+      <div><h3>Tamarin</h3><p class="st">L’intensité acidulée du dakhar</p><p class="ld">Le tamarin est le fruit du tamarinier, un grand arbre tropical au feuillage fin et à la couronne étendue. Au Sénégal, on l’appelle dakhar, et il entre dans de nombreuses préparations traditionnelles.</p>
+        <div class="go">
+          <div><h4>En bouche</h4><ul><li>Une acidité franche et stimulante</li><li>Des notes fruitées et légèrement caramélisées</li><li>Une douceur naturelle qui équilibre l’acidité</li><li>Une saveur profonde et persistante</li></ul></div>
+          <div><h4>Profil gustatif</h4><dl class="jg"><div><dt>Douceur</dt><dd style="--v:2"><span class="vh">2 sur 5</span></dd></div><div><dt>Acidité</dt><dd style="--v:5"><span class="vh">5 sur 5</span></dd></div><div><dt>Intensité aromatique</dt><dd style="--v:5"><span class="vh">5 sur 5</span></dd></div></dl></div>
+        </div>
+        <p class="bt">À retrouver dans&nbsp;: <a href="#saveurs">Tamarin</a></p></div>
+    </div>
+    <details><summary><span>Tout savoir sur le tamarin</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></summary>
+      <div class="pl"><div><h4>Carte d’identité</h4><dl class="ci"><div><dt>Nom courant</dt><dd>Tamarin ou dakhar</dd></div><div><dt>Nom scientifique</dt><dd><i lang="la">Tamarindus indica</i></dd></div><div><dt>Famille</dt><dd>Fabacées</dd></div><div><dt>Arbre</dt><dd>Le tamarinier</dd></div><div><dt>Origine</dt><dd>Afrique tropicale, cultivé dans toutes les régions tropicales du monde</dd></div><div><dt>Partie consommée</dt><dd>La pulpe contenue dans la gousse</dd></div><div><dt>Pulpe</dt><dd>Brune, dense et collante</dd></div><div><dt>Utilisation</dt><dd>Boissons, sauces, préparations culinaires</dd></div></dl></div>
+      <div class="hi"><h4>Un arbre généreux et un fruit de caractère</h4><p>Le tamarinier est présent dans les paysages ruraux et urbains du Sénégal. Son fruit se développe sous forme de longues gousses légèrement courbées, dont la coque devient brune à maturité.</p><h4>À l’intérieur de la gousse</h4><p>Sous la coque cassante se trouve une pulpe brune, dense, collante et parfumée, à la fois tendre, fibreuse et légèrement pâteuse. Elle entoure plusieurs graines dures et brillantes.</p><p>La maturité change beaucoup son goût&nbsp;: un tamarin jeune peut être très acide, tandis qu’un fruit mûr développe davantage de douceur.</p><h4>Une acidité qui réveille les papilles</h4><p>Ses saveurs aigres-douces, dues notamment à ses acides organiques, conviennent aussi bien aux boissons qu’aux sauces. En jus, l’attaque est acidulée, puis viennent des notes plus rondes et légèrement sucrées.</p><h4>Le saviez-vous&nbsp;?</h4><p>Le tamarin est utilisé dans des cuisines du monde entier, de l’Afrique à l’Asie en passant par les Caraïbes.</p></div></div>
+    </details>
+  </article>
+  <article class="fr" id="corossol" style="--c:#2c5a33;--i:#fdf6e6">
+    <div class="une"><img src="img/f/corossol.webp" alt="Corossol coupé, chair blanche et graines noires" width="364" height="420" loading="lazy">
+      <div><h3>Corossol</h3><p class="st">La douceur crémeuse des tropiques</p><p class="ld">Le corossol est le fruit du corossolier, un arbre qui aime les climats chauds et humides. Sous sa peau verte à petites pointes souples se cache une chair blanche, tendre, juteuse et naturellement crémeuse.</p>
+        <div class="go">
+          <div><h4>En bouche</h4><ul><li>Une texture naturellement veloutée</li><li>Une douceur fruitée généreuse</li><li>Une légère pointe d’acidité</li><li>Un parfum tropical délicat et persistant</li></ul></div>
+          <div><h4>Profil gustatif</h4><dl class="jg"><div><dt>Douceur</dt><dd style="--v:4"><span class="vh">4 sur 5</span></dd></div><div><dt>Acidité</dt><dd style="--v:2"><span class="vh">2 sur 5</span></dd></div><div><dt>Intensité aromatique</dt><dd style="--v:4"><span class="vh">4 sur 5</span></dd></div></dl></div>
+        </div>
+        <p class="bt">À retrouver dans&nbsp;: <a href="#saveurs">Bouye Corossol</a></p></div>
+    </div>
+    <details><summary><span>Tout savoir sur le corossol</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></summary>
+      <div class="pl"><div><h4>Carte d’identité</h4><dl class="ci"><div><dt>Nom courant</dt><dd>Corossol</dd></div><div><dt>Nom scientifique</dt><dd><i lang="la">Annona muricata</i></dd></div><div><dt>Famille</dt><dd>Annonacées</dd></div><div><dt>Arbre</dt><dd>Le corossolier</dd></div><div><dt>Origine</dt><dd>Amérique tropicale</dd></div><div><dt>Partie consommée</dt><dd>La pulpe blanche du fruit</dd></div><div><dt>Pulpe</dt><dd>Blanche, juteuse et crémeuse</dd></div><div><dt>Utilisation</dt><dd>Jus, smoothies, desserts, préparations glacées</dd></div></dl></div>
+      <div class="hi"><h4>Un fruit à la personnalité généreuse</h4><p>Originaire des régions tropicales des Amériques, le corossol est aujourd’hui cultivé dans plusieurs parties du monde, notamment en Afrique tropicale. On le reconnaît à son volume et à sa forme ovale ou légèrement irrégulière.</p><h4>Une chair blanche et généreuse</h4><p>La chair contient plusieurs graines noires et lisses, qu’il faut retirer avant de préparer le jus. Beaucoup plus souple que celle d’autres fruits tropicaux, elle donne à la boisson son aspect velouté.</p><h4>Un équilibre entre douceur et fraîcheur</h4><p>Le corossol a un parfum intense et une saveur complexe. Il associe des notes sucrées et acidulées que l’on rapproche parfois de l’ananas, de la fraise et d’autres fruits tropicaux.</p><h4>Le saviez-vous&nbsp;?</h4><p>Dans plusieurs pays, le corossol porte le nom de graviola.</p></div></div>
+    </details>
+  </article>
+  <div class="ori"><h2>D’où viennent nos fruits</h2><div><div><div class="vg"><img src="img/f/bouye2.webp" alt="" loading="lazy"><img src="img/f/bissap.webp" alt="" loading="lazy"><img src="img/tamarin-s.webp" alt="" loading="lazy"></div><h3>Afrique tropicale</h3><p>Le bouye du baobab, le bissap de l’oseille de Guinée et le tamarin, que l’on cultive aujourd’hui sous tous les tropiques.</p></div><div><div class="vg"><img src="img/f/ditakh.webp" alt="" loading="lazy"></div><h3>Afrique de l’Ouest</h3><p>Le ditakh, fruit de cueillette des forêts et des savanes de la région.</p></div><div><div class="vg"><img src="img/f/corossol.webp" alt="" loading="lazy"></div><h3>Amérique tropicale</h3><p>Le corossol, venu des Amériques et désormais cultivé en Afrique tropicale.</p></div></div></div>
+</section>
 
 <style>
 #commande{background:#0e4429;color:var(--creme);padding-bottom:clamp(60px,8vw,110px)}
