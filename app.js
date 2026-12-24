@@ -1,6 +1,6 @@
 {
 // Catalogue : modifiez ici les noms, prix et textes. h = existe en étiquette 250 ml ; c = fond, i = texte, j = couleur du jus
-const KK='#2b150a',WW='#fdf6e6',TEL='221777839359';
+const KK='#2b150a',WW='#fdf6e6',TEL='221766303255';
 const S=[
 {id:'bissap-rouge',n:'Bissap Rouge',p:2000,c:'#c4233f',i:WW,j:'#8d0f26',h:1,d:'La fleur d’hibiscus, franche et acidulée. Le classique de toutes les tables.'},
 {id:'bouye-lait',n:'Bouye au Lait',p:2000,c:'#f3e3c6',i:KK,j:'#f1e4cc',d:'Le fruit du baobab adouci au lait. Onctueux, presque un dessert.'},

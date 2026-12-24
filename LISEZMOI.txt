@@ -20,7 +20,7 @@ Modifier (dans app.js, sauf indication)
   Prix, noms, textes, couleurs : cherchez "const S=["
   Packs (500 F le jus)         : cherchez "const P=["
   Numero WhatsApp              : dans app.js ET index.html, cherchez
-                                 "221777839359" et "77 783 93 59".
+                                 "221766303255" et "76 630 32 55".
                                  Dans index.html il est aussi ecrit
                                  "77&nbsp;783&nbsp;93&nbsp;59"
   Dates de fete                : cherchez "const FETES="
